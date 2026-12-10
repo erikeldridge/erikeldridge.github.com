@@ -13,9 +13,9 @@ categories:
 
 This was fun to explore. All apps need to update their view state. I've been [playing with JSX DOM](./jsx-dom) with a high level goal to perform targeted updates in a transparent way.
 
-When using a framework, I find myself having to understand how the framework manages state, and then map that to the way my data logic manages state. React's `useState` and Redux patterns were relatively easy to grok, but they make a lot of sense when paired with vdom to reduce the cost of DOM updates. For targeted updates, lots of frameworks use the signal/effect pattern, which I find confusing.
+When using a framework, I find myself having to understand how the framework manages state, and then map that to the way my data logic manages state. React's `useState` and Redux patterns were relatively easy to grok, but they make a lot of sense when paired with vdom to reduce the cost of DOM updates. For fine-grained reactivity, lots of frameworks use the signal/effect pattern, which I find confusing. To be clear, I acknowledge these frameworks are production-ready, used by many people, and long-predate my exploration. This post may simply be my way of better understanding things.
 
-For comparison, I prefer an approach where my data logic, the DOM and JSX are all first-class, even if it is a bit more verbose:
+For comparison, I prefer an approach where my data logic, the DOM and JSX are all first-class an co-located, even if it is a bit more verbose:
 
 ```jsx
 function El({countStore}){
