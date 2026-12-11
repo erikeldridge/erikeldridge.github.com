@@ -2,9 +2,12 @@
 title: Debian On Chromebook
 date: 2026-10-05
 tags:
-  - debian, postmarketos, vscodium, node
+- debian
+- postmarketos
+- vscodium
+- node
 categories:
-  - technical-tools
+- technical-tools
 ---
 
 

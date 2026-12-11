@@ -2,9 +2,9 @@
 title: VSCodium
 date: 2026-09-01
 tags:
-  - postmarketos
+- postmarketos
 categories:
-  - technical-tools
+- technical-tools
 ---
 I recently spent some time in VSCode on a Github Codespace, then [returned to Neovim](../neovim), and then was in need of "rename symbol" functionality. I know Neovim has LSP support, but it required some fiddling the last time I tried to use it. Given VSCode provides for free, I wanted to try running it on my pmOS Chromebook and see just how slow things got. If I'm effectively recreating VSCode in Vim, and vanilla VSCode runs fine, then the latter is simpler.
 ## Installed From Flathub

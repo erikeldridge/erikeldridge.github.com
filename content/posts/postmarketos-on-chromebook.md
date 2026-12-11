@@ -2,10 +2,10 @@
 title: PostmarketOS On Chromebook
 date: 2026-07-16T05:02:00-05:00
 tags:
-  - postmarketos
-  - chromebook
+- postmarketos
+- chromebook
 categories:
-  - technical-tools
+- technical-tools
 ---
 ## Context
 I've previously installed Debian and Alpine on my Chromebook and now I want to get experience with PostmarketOS (PMOS).

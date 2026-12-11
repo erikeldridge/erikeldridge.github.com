@@ -3,9 +3,8 @@ title: Praise For JSX
 date: 2026-12-08
 tags:
 - jsx
-- toolkit
 categories:
-  - technical-tools
+- technical-tools
 ---
 
 # Context

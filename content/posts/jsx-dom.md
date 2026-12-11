@@ -4,9 +4,8 @@ date: 2026-12-08
 tags:
 - jsx
 - dom
-- toolkit
 categories:
-  - technical-tools
+- technical-tools
 ---
 
 # Context
