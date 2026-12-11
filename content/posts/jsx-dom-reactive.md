@@ -13,9 +13,9 @@ categories:
 
 This was fun to explore. All apps need to update their view state. I've been [playing with JSX DOM](./jsx-dom) with a high level goal to perform targeted updates in a transparent way.
 
-When using a framework, I find myself having to understand how the framework manages state, and then map that to the way my data logic manages state. React's `useState` and Redux patterns were relatively easy to grok, but they make a lot of sense when paired with vdom to reduce the cost of DOM updates. For fine-grained reactivity, lots of frameworks use the signal/effect pattern, which I find confusing. To be clear, I acknowledge these frameworks are production-ready, used by many people, and long-predate my exploration. This post may simply be my way of better understanding things.
+When using a framework, I find myself having to understand how the framework manages state, and then map that to the way my data logic manages state. React's `useState` and Redux patterns were relatively easy to grok, but they make a lot of sense when paired with vdom to reduce the cost of DOM updates. For fine-grained reactivity, lots of frameworks use the Signal/Effect pattern, which I find confusing. To be clear, I acknowledge these frameworks are production-ready, used by many people, and long-predate my exploration. This post may simply be my way of better understanding things.
 
-For comparison, I prefer an approach where my data logic, the DOM and JSX are all first-class an co-located, even if it is a bit more verbose:
+For comparison, I prefer an approach where my data logic, the DOM and JSX are all first-class and co-located, even if it is a bit more verbose:
 
 ```jsx
 function El({countStore}){
@@ -38,13 +38,13 @@ I'll provide more details, comparables and examples below.
 This is what I started with ages ago. For example:
 
 ```jsx
-const [count, setCount] = useState(0)
-render(){
-	return <button onClick={setCount(count + 1)}>{count}</button>
+function El({countStore}){
+  const [count, setCount] = useState(0)
+  return <button onClick={setCount(count + 1)}>{count}</button>
 }
 ```
 
-That's cool until I want to persist, and then I liked the Redux pattern.
+That's great until I want to persist, and then I liked the Redux pattern.
 
 ## Redux
 
@@ -76,7 +76,7 @@ I skipped over the boilerplate for wiring everything up, but the basic idea was 
 
 ## Fine-grained Reactivity
 
-Rather than generating two versions of the vdom and diffing them, we can generate the DOM, track the parts that change, and then directly update those parts as needed. The most general term for this I'm aware of is "fine-grained reactivity". Frameworks approach this in different ways, but I like the general pattern of locating the update logic with the part that's being updated, as opposed to abstracting both behind framework-specific conventions.
+Rather than generating two versions of the vdom and diffing them, we can generate the DOM, track the parts that change, and then directly update those parts as needed. The most general term I'm aware of for this is "fine-grained reactivity". Frameworks approach this in different ways, but I like the general pattern of locating the update logic with the part that's being updated, as opposed to abstracting both behind framework-specific conventions.
 
 The Signal/Effect pattern is one common approach. For example, here's example code from [SolidJS's reactivity docs](https://v1.solidjs.com/concepts/signals#reactivity):
 
@@ -98,7 +98,7 @@ function Counter() {
 
 That's straightforward, but if I want to access the value, I need an Effect block, and if I want to track a list of things I need to use a Store instead of a Signal, and so on.
 
-For comparison, Lit takes a different approach by defining Properties and tying them to the view via the `html` template tag. Here's an example from the [intro tutorial](https://lit.dev/tutorials/intro-to-lit/):
+For comparison, Lit takes a different approach by defining Properties and tying them to the view via logic in the `html` template tag. Here's an example from the [intro tutorial](https://lit.dev/tutorials/intro-to-lit/):
 
 ```js
 @customElement('my-element')
@@ -123,7 +123,7 @@ As an alternative, I like a few ideas:
 
 1. adhering to DOM and JSX primitives
 2. using the DOM as the source of UI state
-3. a Redux-like data flow from UI to storage and back
+3. using a Redux-like data flow from UI to storage and back
 
 A simplistic example of the first and second ideas:
 
