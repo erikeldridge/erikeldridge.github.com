@@ -40,52 +40,63 @@ I could build on custom elements, but then I'd need other helpers, some supplied
 
 ## MutationObserver
 
-The standard `MutationObserver` provides a way to listen for the addition and removal of DOM nodes. This isn't the same thing as connection and disconnection, but it's close. I can track the connection state independently and then check that state when a node is added or removed to see if the connection state has changed.
+The standard `MutationObserver` provides a way to listen for the addition and removal of DOM nodes. This isn't exactly the same as custom element connection and disconnection, but it's close. I can track the connection state independently and then check that state when a node is added or removed to see if the connection state has changed.
 
 For example:
 
 ```js
 const connectedState = new WeakMap();
- 
-function* listeningNodes(root) {
-    if (!(root instanceof Element)) return;
- 
-    if (root.hasAttribute('data-lifecycle')) {
-        yield root;
+
+// Extracts unique nodes from list of mutations,
+// since nodes may be removed and added in the same
+// mutation event.
+function mutatedNodes(mutations) {
+    const nodes = new Set()
+    for (const mutation of mutations) {
+        for (const node of mutation.removedNodes) {
+            nodes.add(node);
+        }
+        for (const node of mutation.addedNodes) {
+            nodes.add(node);
+        }
     }
- 
-    yield* root.querySelectorAll('[data-lifecycle]');
+    return nodes
 }
- 
-function dispatchEvent(root) {
-    for (const node of listeningNodes(root)) {
-        const isConnected = node.isConnected;
-        const wasConnected = connectedState.get(node);
- 
-        if (wasConnected === isConnected) continue;
- 
-        connectedState.set(node, isConnected);
- 
-        const eventName = wasConnected ?
-          "disconnected" : "connected"
- 
-        node.dispatchEvent(new Event(eventName));
+
+// Generates nodes flagged with attribute from given list of roots.
+function* listeningNodes(nodes) {
+    for (const node of nodes) {
+        // Ignores nodes, like text nodes, that can't host
+        // attributes or children.
+        if (!node.hasAttribute) {
+            continue
+        }
+
+        if (node.hasAttribute('data-lifecycle')) {
+            yield node;
+        }
+
+        yield* node.querySelectorAll('[data-lifecycle]');
     }
 }
- 
+
+function dispatchEventOnChange(node) {
+    const isConnected = node.isConnected;
+    const wasConnected = connectedState.get(node);
+    // Exits early if no change
+    if (wasConnected === isConnected) return;
+    connectedState.set(node, isConnected);
+    const eventName = wasConnected ? "disconnected" : "connected"
+    node.dispatchEvent(new Event(eventName));
+}
+
 export function observeLifecycle(root) {
     const observer = new MutationObserver((mutations) => {
-        for (const mutation of mutations) {
-            for (const node of mutation.removedNodes) {
-                dispatchEvent(node);
-            }
-            for (const node of mutation.addedNodes) {
-                dispatchEvent(node);
-            }
+        for (const node of listeningNodes(mutatedNodes(mutations))) {
+            dispatchEventOnChange(node)
         }
     });
     observer.observe(root, { childList: true, subtree: true });
-    dispatchEvent(root);
 }
 ```
 
@@ -105,7 +116,7 @@ The example above benefits from a small change to the [JSX transformer](../jsx-d
 ...
 ```
 
-This slightly couples the transformer and observer logic, but some alternatives are to trigger events on all nodes, or unconditionally set all event names as attributes, both of which seem excessively noisy.
+This slightly couples the transformer and observer logic, but the alternatives are to trigger events on all nodes, or unconditionally set all event names as attributes, both of which seem excessively noisy.
 
 ## Usage
 
