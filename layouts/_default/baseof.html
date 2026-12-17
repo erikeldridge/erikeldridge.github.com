@@ -1,22 +1,46 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>
-      {{ if .IsHome }} {{ .Site.Title }} {{ else }} {{ .Title }} | {{
-      .Site.Title }} {{ end }}
-    </title>
-    <style>
-      body {
-        background-color: hsl(30, 100%, 99%);
-      }
-    </style>
-  </head>
-  <body>
-    <main>{{ block "main" . }}{{ end }}</main>
-    <footer>
-      <a href="/posts">Blog</a> | <a href="https://github.com/erikeldridge">GitHub</a> | <a href="https://www.linkedin.com/in/erikeldridge/">LinkedIn</a>
-      <p>&copy; 2026 Erik Eldridge</p>
-    </footer>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <title>
+    {{ if .IsHome }} {{ .Site.Title }} {{ else }} {{ .Title }} | {{
+    .Site.Title }} {{ end }}
+  </title>
+  <style>
+    body {
+      /* Softens bg color */
+      background: hsl(30, 100%, 99%);
+      /* Keeps lines in the comfortable 55–75 character zone. */
+      max-width: 75ch;
+      /* Gives prose breathing room. */
+      line-height: 1.5;
+      font-size: 1.125rem;
+      margin: 1em;
+    }
+
+    img {
+      /* Constrains image to layout. */
+      max-width: 100%;
+      height: auto;
+    }
+
+    pre {
+      padding: 1em;
+      /* Aligns sizing with prose. */
+      line-height: 1;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+  <main>{{ block "main" . }}{{ end }}</main>
+  <footer>
+    <a href="/posts">Blog</a> | <a href="https://github.com/erikeldridge">GitHub</a> | <a
+      href="https://www.linkedin.com/in/erikeldridge/">LinkedIn</a>
+    <p>&copy; 2026 Erik Eldridge</p>
+  </footer>
+</body>
+
 </html>
